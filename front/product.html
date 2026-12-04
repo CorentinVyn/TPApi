@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teddy Bear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Exile&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+    rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Nunito", sans-serif;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      background-color: #8CD2D4;
+      border-bottom: 2px solid black;
+    }
+
+    .topbar .logo {
+      font-family: "Exile", system-ui;
+      font-size: 28px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      font-weight: 700;
+      color: black;
+      text-decoration: none;
+      background-color: #8CD2D4;
+      border: 2px solid black;
+      box-shadow: 3px 3px 0 black;
+      transition: transform 0.1s, box-shadow 0.1s;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: black;
+      color: #8CD2D4;
+    }
+
+    .btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .topbar .btn {
+      background-color: #fff;
+    }
+
+    .topbar .btn:hover {
+      background-color: black;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-panier {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 10px;
+    }
+
+    .panier-nombre {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 5px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      background-color: black;
+      border: 2px solid black;
+      border-radius: 11px;
+    }
+
+    .panier-nombre[hidden] {
+      display: none;
+    }
+
+    .btn-panier:hover .panier-nombre {
+      color: black;
+      background-color: #8CD2D4;
+    }
+
+    .produit {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: 1000px;
+      margin: 48px auto;
+      border: 2px solid black;
+      box-shadow: 8px 8px 0 black;
+      background: #fff;
+    }
+
+    .produit img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      object-fit: cover;
+      object-position: center;
+      border-right: 2px solid black;
+    }
+
+    .infos {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .infos h1 {
+      font-family: "Exile", system-ui;
+      font-weight: 400;
+      font-size: 40px;
+      margin: 0;
+      padding: 16px 24px;
+      background-color: #8CD2D4;
+      border-bottom: 2px solid black;
+    }
+
+    .infos-corps {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 24px;
+    }
+
+    .price {
+      align-self: flex-start;
+      margin: 0 0 16px;
+      padding: 4px 14px;
+      font-weight: 700;
+      font-size: 28px;
+      border: 2px solid black;
+      box-shadow: 3px 3px 0 black;
+    }
+
+    .prix-ligne {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .prix-ligne .price {
+      margin: 0;
+    }
+
+    .total {
+      margin: 0;
+      font-size: 20px;
+      color: rgb(80, 80, 80);
+    }
+
+    .total strong {
+      color: black;
+    }
+
+    .description {
+      flex: 1;
+      color: rgb(126, 126, 126);
+      line-height: 1.5;
+    }
+
+    .couleurs {
+      margin: 16px 0 24px;
+      padding: 0;
+      border: none;
+    }
+
+    .couleurs legend {
+      padding: 0;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    #couleur-choisie {
+      font-weight: 400;
+    }
+
+    .couleurs ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .couleurs input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .couleurs label span {
+      display: inline-block;
+      padding: 6px 12px;
+      font-size: 14px;
+      border: 2px solid black;
+      background: #fff;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .couleurs label span:hover {
+      background-color: #e8f6f6;
+    }
+
+    .couleurs input:checked + span {
+      font-weight: 700;
+      background-color: #8CD2D4;
+      box-shadow: 3px 3px 0 black;
+      transform: translate(-2px, -2px);
+    }
+
+    .couleurs input:focus-visible + span {
+      outline: 2px dashed black;
+      outline-offset: 3px;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-right: 3px;
+    }
+
+    .quantite {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .infos-corps .actions .btn {
+      align-self: center;
+      margin-right: 0;
+      height: 44px;
+      box-sizing: border-box;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 16px;
+    }
+
+    .compteur {
+      display: flex;
+      align-items: stretch;
+      border: 2px solid black;
+      box-shadow: 3px 3px 0 black;
+    }
+
+    .compteur button {
+      width: 40px;
+      height: 40px;
+      font-size: 22px;
+      font-weight: 700;
+      font-family: inherit;
+      background-color: #8CD2D4;
+      border: none;
+      cursor: pointer;
+    }
+
+    .compteur button:hover {
+      background-color: black;
+      color: #8CD2D4;
+    }
+
+    .compteur button:disabled {
+      background-color: #e5e5e5;
+      color: #999;
+      cursor: not-allowed;
+    }
+
+    #quantite {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 48px;
+      font-size: 20px;
+      border-left: 2px solid black;
+      border-right: 2px solid black;
+      background: #fff;
+    }
+
+    .infos-corps .btn {
+      align-self: flex-end;
+      margin-right: 3px;
+    }
+
+    /* ---------- Notification (toast) ---------- */
+    .toasts {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: min(360px, calc(100vw - 32px));
+    }
+
+    .toast {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 40px 16px 12px;
+      overflow: hidden;
+      background: #fff;
+      border: 2px solid black;
+      box-shadow: 6px 6px 0 black;
+      animation: toast-entree 0.25s ease-out;
+    }
+
+    .toast-sortie {
+      animation: toast-sortie 0.2s ease-in forwards;
+    }
+
+    .toast-img {
+      flex-shrink: 0;
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border: 2px solid black;
+    }
+
+    .toast-corps {
+      min-width: 0;
+    }
+
+    .toast-corps p {
+      margin: 0;
+    }
+
+    .toast-titre {
+      font-family: "Exile", system-ui;
+      font-size: 20px;
+    }
+
+    .toast-texte {
+      font-size: 14px;
+      color: rgb(80, 80, 80);
+    }
+
+    .toast-lien {
+      display: inline-block;
+      margin-top: 4px;
+      font-weight: 700;
+      font-size: 14px;
+      color: black;
+    }
+
+    .toast-lien:hover {
+      color: #2a8f93;
+    }
+
+    .toast-fermer {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 28px;
+      height: 28px;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+      font-family: inherit;
+      background: #fff;
+      border: 2px solid black;
+      cursor: pointer;
+    }
+
+    .toast-fermer:hover {
+      background-color: black;
+      color: #8CD2D4;
+    }
+
+    .toast-barre {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 4px;
+      width: 100%;
+      background-color: #8CD2D4;
+      transform-origin: left;
+      animation: toast-barre linear forwards;
+    }
+
+    .toast-pause .toast-barre {
+      animation-play-state: paused;
+    }
+
+    @keyframes toast-entree {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes toast-sortie {
+      to { opacity: 0; transform: translateX(40px); }
+    }
+
+    @keyframes toast-barre {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    @media (max-width: 768px) {
+      .toasts {
+        right: 16px;
+        bottom: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .toast,
+      .toast-sortie {
+        animation: none;
+      }
+    }
+
+    .erreur {
+      max-width: 1000px;
+      margin: 48px auto;
+      padding: 0 16px;
+      font-family: "Exile", system-ui;
+      font-size: 28px;
+    }
+
+    @media (max-width: 768px) {
+      .produit {
+        grid-template-columns: 1fr;
+        margin: 24px 16px;
+      }
+
+      .produit img {
+        min-height: 0;
+        height: 300px;
+        border-right: none;
+        border-bottom: 2px solid black;
+      }
+
+      .infos h1 {
+        font-size: 32px;
+      }
+
+      .topbar {
+        padding: 12px 16px;
+      }
+
+      .topbar .logo {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="logo" href="index.html">Adopte ton Teddy</a>
+    <nav class="topbar-actions">
+      <a class="btn" href="index.html">← Retour</a>
+      <a class="btn btn-panier" href="panier.html" aria-label="Panier">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="20" r="1.5" />
+          <circle cx="18" cy="20" r="1.5" />
+          <path d="M2 3h3l2.7 12.4a1.5 1.5 0 0 0 1.5 1.1h8.9a1.5 1.5 0 0 0 1.5-1.1L22 7H6" />
+        </svg>
+        <span id="panier-nombre" class="panier-nombre" hidden>0</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="produit" class="produit"></main>
+
+  <script type="module" src="js/product.js"></script>
+</body>
+
+</html>

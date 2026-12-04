@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teddy Bear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Exile&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <header class="hero">
+  <div class="banner">
+    <a class="btn-panier" href="panier.html" aria-label="Panier">
+      <!-- Panier SVG icon -->
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9" cy="20" r="1.5" />
+        <circle cx="18" cy="20" r="1.5" />
+        <path d="M2 3h3l2.7 12.4a1.5 1.5 0 0 0 1.5 1.1h8.9a1.5 1.5 0 0 0 1.5-1.1L22 7H6" />
+      </svg>
+      <span id="panier-nombre" class="panier-nombre" hidden>0</span>
+    </a>
+    <h1>Adopte ton Teddy</h1>
+    <img src="img/ted.jpg" alt="Ted">
+  </div>
+  <div class="defilement">
+    <div class="defilement-piste">
+      <span>Beaucoup de Teddies à adopter     •     Qualité approximative     •     Acheter c'est l'adopter     •     Les retours sont interdits     </span>
+      <span aria-hidden="true">Beaucoup de Teddies à adopter     •     Qualité approximative     •     Acheter c'est l'adopter     •     Les retours sont interdits      </span>
+    </div>
+  </div>
+  </header>
+  <p class="teddies-intro">Il y a beaucoup de teddies à adopter : <span class="nb-teddies"></span> Teddies</p>
+  <section id="teddies-list" class="teddies"></section>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Nunito", sans-serif;
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 48px;
+    }
+
+    .banner {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-around;
+      background-color: #8CD2D4;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner h1 {
+      font-family: "Exile", system-ui;
+      font-weight: 400;
+      font-style: normal;
+      font-size: 50px;
+      position: relative;
+      z-index: 1;
+      margin: 0 16px;
+      text-align: center;
+    }
+
+    .banner img {
+      height: 75vh;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .btn-panier {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 10px;
+      color: black;
+      background-color: #fff;
+      border: 2px solid black;
+      box-shadow: 3px 3px 0 black;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .btn-panier:hover {
+      color: #8CD2D4;
+      background-color: black;
+    }
+
+    .btn-panier:active {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .panier-nombre {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 5px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      background-color: black;
+      border: 2px solid black;
+      border-radius: 11px;
+    }
+
+    .panier-nombre[hidden] {
+      display: none;
+    }
+
+    .btn-panier:hover .panier-nombre {
+      color: black;
+      background-color: #8CD2D4;
+    }
+
+    @media (max-width: 768px) {
+      .banner img {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        height: 90%;
+        max-width: none;
+        opacity: 0.6;
+      }
+
+      .banner h1 {
+        font-size: 40px;
+      }
+    }
+
+    .defilement {
+      overflow: hidden;
+      white-space: pre;
+      border-top:2px solid black;
+      border-bottom:2px solid black;
+      font-size: 20px;
+    }
+
+    .defilement-piste {
+      display: inline-flex;
+      animation: defiler 20s linear infinite;
+    }
+
+    .defilement-piste span {
+      display: inline-block;
+      min-width: 100vw;
+    }
+
+    @keyframes defiler {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .teddies-intro {
+      max-width: 1100px;
+      margin: 0 auto 24px;
+      padding: 0 16px;
+      font-family: "Exile", system-ui;
+      font-size: 28px;
+    }
+
+    .nb-teddies {
+      display: inline-block;
+      padding: 2px 12px;
+      background-color: #8CD2D4;
+      border: 2px solid black;
+      box-shadow: 3px 3px 0 black;
+    }
+
+    .nb-teddies:empty {
+      display: none;
+    }
+
+    .teddies {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto 48px;
+      padding: 0 16px;
+    }
+
+    article {
+      border: 2px solid black;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 6px 6px 0 black;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    article:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0 black;
+    }
+
+    article a {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 0 12px 20px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    article h1 {
+      font-family: "Exile", system-ui;
+      font-weight: 400;
+      font-size: 24px;
+      text-align: center;
+      background-color: #8CD2D4;
+      border-bottom: 2px solid black;
+      margin: 0 -12px;
+      padding: 10px 12px;
+    }
+
+    .card-img {
+      display: block;
+      width: calc(100% + 24px);
+      margin: 0 -12px;
+      height: 260px;
+      object-fit: cover;
+      object-position: center;
+      border-bottom: 2px solid black;
+    }
+
+    .price {
+      text-align: right;
+      font-weight: 600;
+      font-size: 20px;
+      margin: 10px 0 4px;
+    }
+
+    @media (max-width: 900px) {
+      .teddies {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .teddies {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .description {
+      color: rgb(126, 126, 126);
+      font-size: 12px;
+    }
+    .description {
+      flex: 1;
+    }
+
+    .btn {
+      align-self: flex-end;
+      margin-right: 3px;
+      padding: 8px 14px;
+      font-weight: 700;
+      background-color: #8CD2D4;
+      border: 2px solid black;
+      box-shadow: 3px 3px 0 black;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    article:hover .btn {
+      background-color: black;
+      color: #8CD2D4;
+    }
+
+    .btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+  </style>
+  <script type="module" src="js/index.js"></script>
+  <script type="module" src="js/panier.js"></script>
+</body>
+
+</html>
